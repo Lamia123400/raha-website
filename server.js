@@ -7,8 +7,14 @@ app.use(express.json({ limit: '20kb' }));
 app.use(express.static('public'));
 
 const PORT = process.env.PORT || 3000;
-// نستخدم نموذج Gemini 2.5 Flash السريع والمجاني والممتاز في اللغة العربية
-const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+// قائمة النماذج المرتبة: يبدأ بالنموذج المطلوب ثم ينتقل تلقائياً للبدائل إذا كان عليه ضغط (503)
+const PRIMARY_MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
+const CANDIDATE_MODELS = Array.from(new Set([
+    PRIMARY_MODEL,
+    'gemini-3.8-flash',
+    'gemini-2.5-flash-lite',
+    'gemini-2.0-flash'
+]));
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 // ---------- System prompts ----------
@@ -106,52 +112,76 @@ app.post('/api/chat', async (req, res) => {
         return res.json({ reply: FALLBACK.busy[language] });
     }
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
+    // تحويل المحادثة لتتوافق مع صيغة Google Gemini API
+    const contents = messages.map(m => ({
+        role: m.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: m.content }]
+    }));
+
+    const requestBody = JSON.stringify({
+        systemInstruction: {
+            parts: [{ text: getSystemPrompt(language) }]
+        },
+        contents,
+        generationConfig: {
+            temperature: 0.3,
+            maxOutputTokens: 200
+        }
+    });
+
+    // دالة مساعدة لاستدعاء نموذج محدد مع مهلة زمنية آمنة
+    async function callModel(modelName) {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 18000);
+        try {
+            const response = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: requestBody,
+                    signal: controller.signal
+                }
+            );
+
+            if (!response.ok) {
+                const errText = await response.text();
+                console.error(`[Gemini:${modelName}] HTTP ${response.status}:`, errText);
+                return { ok: false, status: response.status, reply: null };
+            }
+
+            const data = await response.json();
+            const rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            const reply = cleanReply(rawReply, language);
+            return { ok: true, status: 200, reply };
+        } catch (error) {
+            console.error(`[Gemini:${modelName}] request failed:`, error.name === 'AbortError' ? 'timeout' : error.message);
+            return { ok: false, status: 504, reply: null };
+        } finally {
+            clearTimeout(timeout);
+        }
+    }
 
     try {
-        // تحويل المحادثة لتتوافق مع صيغة Google Gemini API
-        const contents = messages.map(m => ({
-            role: m.role === 'assistant' ? 'model' : 'user',
-            parts: [{ text: m.content }]
-        }));
-
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${GEMINI_API_KEY}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                systemInstruction: {
-                    parts: [{ text: getSystemPrompt(language) }]
-                },
-                contents,
-                generationConfig: {
-                    temperature: 0.3,
-                    maxOutputTokens: 200
-                }
-            }),
-            signal: controller.signal
-        });
-
-        if (!response.ok) {
-            const errText = await response.text();
-            console.error(`[Gemini] HTTP ${response.status}:`, errText);
-            return res.json({ reply: FALLBACK.busy[language] });
+        // نجرب النماذج المتاحة بالترتيب؛ إذا واجهنا ضغط (503/429) أو تأخر ننتقل للتالي فوراً
+        for (const modelName of CANDIDATE_MODELS) {
+            const result = await callModel(modelName);
+            if (result.ok) {
+                return res.json({ reply: result.reply || FALLBACK.empty[language] });
+            }
+            const shouldFallback = [404, 429, 500, 502, 503, 504].includes(result.status);
+            if (!shouldFallback) {
+                break;
+            }
         }
 
-        const data = await response.json();
-        const rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-        const reply = cleanReply(rawReply, language);
-
-        return res.json({ reply: reply || FALLBACK.empty[language] });
-
-    } catch (error) {
-        console.error('[Gemini] request failed:', error.name === 'AbortError' ? 'timeout' : error.message);
         return res.json({ reply: FALLBACK.busy[language] });
-    } finally {
-        clearTimeout(timeout);
+    } catch (unexpectedError) {
+        console.error('[Gemini] unexpected error:', unexpectedError.message);
+        return res.json({ reply: FALLBACK.busy[language] });
     }
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-    console.log(`Raha is running on port ${PORT}`);
+    console.log(`Raha is running on port ${PORT} (primary model: ${PRIMARY_MODEL})`);
 });
