@@ -10,15 +10,24 @@ app.use(express.static('public'));
 
 const PORT = process.env.PORT || 3000;
 
-// قائمة النماذج المرتبة: يبدأ بالنموذج المطلوب ثم ينتقل تلقائياً للبدائل إذا كان عليه ضغط (503)
+// قائمة النماذج المرتبة: يبدأ بالنموذج المطلوب ثم ينتقل تلقائياً للبدائل
+// ملاحظة: تمت إزالة النماذج المتقاعدة (gemini-2.0-flash و gemini-2.5-flash-lite)
 const PRIMARY_MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
 const CANDIDATE_MODELS = Array.from(new Set([
     PRIMARY_MODEL,
     'gemini-3.8-flash',
-    'gemini-2.5-flash-lite',
-    'gemini-2.0-flash'
+    'gemini-3.5-flash-lite'
 ]));
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+
+// إعدادات إعادة المحاولة
+const RETRY_STATUSES = [429, 503, 504];      // أخطاء مؤقتة: أعد المحاولة على نفس النموذج
+const FALLBACK_STATUSES = [404, 429, 500, 502, 503, 504]; // انتقل للنموذج التالي
+const MAX_ATTEMPTS_PER_MODEL = 2;
+const RETRY_DELAY_MS = 2000;
+const TOTAL_DEADLINE_MS = 45000;             // حد أقصى لإجمالي وقت الطلب
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 // ---------- System prompts ----------
 
@@ -152,7 +161,8 @@ app.post('/api/chat', async (req, res) => {
         contents,
         generationConfig: {
             temperature: 0.3,
-            maxOutputTokens: 200
+            // رُفع من 200 لأن بعض النماذج الحديثة تستهلك جزءاً منه في التفكير
+            maxOutputTokens: 400
         }
     });
 
@@ -181,7 +191,9 @@ app.post('/api/chat', async (req, res) => {
             }
 
             const data = await response.json();
-            const rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+            // دمج كل أجزاء النص في الرد (بدل الجزء الأول فقط)
+            const parts = data.candidates?.[0]?.content?.parts || [];
+            const rawReply = parts.map(p => p.text || '').join('').trim();
             const reply = cleanReply(rawReply, language);
             return { ok: true, status: 200, reply };
         } catch (error) {
@@ -193,14 +205,29 @@ app.post('/api/chat', async (req, res) => {
     }
 
     try {
-        // تجربة النماذج بالترتيب والانتقال للبديل تلقائياً عند الضغط المؤقت أو انتهاء المهلة
+        const startedAt = Date.now();
+
+        // تجربة النماذج بالترتيب، مع إعادة المحاولة عند الأخطاء المؤقتة (503/429/504)
+        // والانتقال للنموذج التالي عند 404 أو بعد استنفاد المحاولات
         for (const modelName of CANDIDATE_MODELS) {
-            const result = await callModel(modelName);
-            if (result.ok) {
-                return res.json({ reply: result.reply || FALLBACK.empty[language] });
-            }
-            const shouldFallback = [404, 429, 500, 502, 503, 504].includes(result.status);
-            if (!shouldFallback) {
+            for (let attempt = 1; attempt <= MAX_ATTEMPTS_PER_MODEL; attempt++) {
+                if (Date.now() - startedAt > TOTAL_DEADLINE_MS) {
+                    return res.json({ reply: FALLBACK.busy[language] });
+                }
+
+                const result = await callModel(modelName);
+
+                if (result.ok) {
+                    return res.json({ reply: result.reply || FALLBACK.empty[language] });
+                }
+
+                // خطأ مؤقت: انتظر ثم أعد المحاولة على نفس النموذج
+                if (RETRY_STATUSES.includes(result.status) && attempt < MAX_ATTEMPTS_PER_MODEL) {
+                    await sleep(RETRY_DELAY_MS);
+                    continue;
+                }
+
+                // غير ذلك: اخرج من حلقة المحاولات وانتقل للنموذج التالي
                 break;
             }
         }
