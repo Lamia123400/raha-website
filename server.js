@@ -3,10 +3,13 @@ import express from 'express';
 
 const app = express();
 
+// تقييد حجم الطلبات وحماية الخادم من الحمولات الكبيرة
 app.use(express.json({ limit: '20kb' }));
+// تقديم ملفات الواجهة الأمامية الثابتة من مجلد public
 app.use(express.static('public'));
 
 const PORT = process.env.PORT || 3000;
+
 // قائمة النماذج المرتبة: يبدأ بالنموذج المطلوب ثم ينتقل تلقائياً للبدائل إذا كان عليه ضغط (503)
 const PRIMARY_MODEL = (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim();
 const CANDIDATE_MODELS = Array.from(new Set([
@@ -19,6 +22,11 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 // ---------- System prompts ----------
 
+/**
+ * يبني تعليمات النظام الخاصة بمساعد "راحة" حسب اللغة المختارة
+ * @param {'ar' | 'en'} language
+ * @returns {string}
+ */
 function getSystemPrompt(language) {
     if (language === 'en') {
         return `You are Raha, a warm and calm assistant for mental wellness and sleep.
@@ -35,7 +43,12 @@ If the user seems to be in danger, encourage them to contact emergency services 
 إذا بدا أن المستخدم في خطر، شجّعه على التواصل مع الطوارئ أو مع شخص يثق به.`;
 }
 
-// دالة لتنظيف الرد من أي رموز أو حروف صينية/يابانية قد تظهر بالخطأ
+/**
+ * ينظف نص الرد من أي حروف غير مرغوبة مثل الرموز الآسيوية أو الحروف الإنجليزية عند اختيار العربية
+ * @param {string} text
+ * @param {'ar' | 'en'} language
+ * @returns {string}
+ */
 function cleanReply(text, language) {
     if (!text) return '';
     let cleaned = text.replace(/[\u4E00-\u9FFF\u3400-\u4DBF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]/g, '');
@@ -47,6 +60,11 @@ function cleanReply(text, language) {
 
 // ---------- Crisis detection ----------
 
+/**
+ * يوحّد بعض أشكال الحروف العربية والتشكيل لتسهيل الكشف الدقيق عن عبارات الخطر
+ * @param {string} text
+ * @returns {string}
+ */
 function normalizeArabic(text) {
     return text
         .replace(/[\u064B-\u0652\u0640]/g, '')
@@ -57,6 +75,11 @@ function normalizeArabic(text) {
 const CRISIS_AR = /انتحر|اقتل نفسي|انهي حياتي|انهاء حياتي|اذي نفسي|اؤذي نفسي|اجرح نفسي|(ابي|ابغى|ابغي|اريد ان|ودي|اتمنى ان|اتمنى لو|نفسي) ?(اموت|موت)|(ما|مو|لا) ?(ابي|ابغى|ابغي|اريد) ?(اعيش|ان اعيش)|كرهت حياتي|تعبت من الحياة/;
 const CRISIS_EN = /suicid|kill myself|end my life|want to die|wanna die|hurt myself|self[- ]?harm|don'?t want to (live|be alive)/i;
 
+/**
+ * يتحقق مما إذا كانت الرسالة تتضمن إشارات خطر أو إيذاء للنفس
+ * @param {string} text
+ * @returns {boolean}
+ */
 function isCrisis(text) {
     if (typeof text !== 'string') return false;
     return CRISIS_AR.test(normalizeArabic(text)) || CRISIS_EN.test(text);
@@ -80,10 +103,12 @@ const FALLBACK = {
 
 // ---------- Routes ----------
 
+// نقطة فحص حالة الخادم والنموذج الأساسي
 app.get('/api/health', (req, res) => {
-    res.json({ status: 'ok', service: 'Raha AI', model: MODEL });
+    res.json({ status: 'ok', service: 'Raha AI', model: PRIMARY_MODEL });
 });
 
+// نقطة استقبال رسائل المحادثة وإرجاع رد المساعد الذكي
 app.post('/api/chat', async (req, res) => {
     const language = req.body?.language === 'en' ? 'en' : 'ar';
     const raw = req.body?.messages;
@@ -103,16 +128,18 @@ app.post('/api/chat', async (req, res) => {
         return res.status(400).json({ error: 'Invalid message.' });
     }
 
+    // الرد الفوري الآمن في حال رصد مؤشرات خطر
     if (isCrisis(lastUser.content)) {
         return res.json({ reply: CRISIS_REPLY[language], crisis: true });
     }
 
+    // التحقق من وجود مفتاح Gemini قبل إرسال الطلب
     if (!GEMINI_API_KEY) {
         console.error('[Gemini] Missing GEMINI_API_KEY in environment variables!');
         return res.json({ reply: FALLBACK.busy[language] });
     }
 
-    // تحويل المحادثة لتتوافق مع صيغة Google Gemini API
+    // تحويل سجل المحادثة لصيغة Google Gemini API
     const contents = messages.map(m => ({
         role: m.role === 'assistant' ? 'model' : 'user',
         parts: [{ text: m.content }]
@@ -129,7 +156,10 @@ app.post('/api/chat', async (req, res) => {
         }
     });
 
-    // دالة مساعدة لاستدعاء نموذج محدد مع مهلة زمنية آمنة
+    /**
+     * يستدعي نموذج Gemini المحدد مع مهلة زمنية ومعالجة آمنة للأخطاء
+     * @param {string} modelName
+     */
     async function callModel(modelName) {
         const controller = new AbortController();
         const timeout = setTimeout(() => controller.abort(), 18000);
@@ -163,7 +193,7 @@ app.post('/api/chat', async (req, res) => {
     }
 
     try {
-        // نجرب النماذج المتاحة بالترتيب؛ إذا واجهنا ضغط (503/429) أو تأخر ننتقل للتالي فوراً
+        // تجربة النماذج بالترتيب والانتقال للبديل تلقائياً عند الضغط المؤقت أو انتهاء المهلة
         for (const modelName of CANDIDATE_MODELS) {
             const result = await callModel(modelName);
             if (result.ok) {
@@ -182,6 +212,7 @@ app.post('/api/chat', async (req, res) => {
     }
 });
 
+// تشغيل الخادم والاستماع على المنفذ المحدد
 app.listen(PORT, '0.0.0.0', () => {
     console.log(`Raha is running on port ${PORT} (primary model: ${PRIMARY_MODEL})`);
 });
