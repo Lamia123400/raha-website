@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e8f4f1">
+<title>راحة | صحتك النفسية ونومك</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="nav wrap">
+    <a class="logo" href="#home">
+        ☁️ <span data-i18n="logo">راحة</span>
+        <small data-i18n="logoSub">مساحة لطمأنينتك</small>
+    </a>
+
+    <nav>
+        <a href="#home" data-i18n="navHome">الرئيسية</a>
+        <a href="#mental" data-i18n="navMental">الصحة النفسية</a>
+        <a href="#sleep" data-i18n="navSleep">النوم</a>
+        <a href="#mood" data-i18n="navMood">مزاجي</a>
+        <a href="#assistant" data-i18n="navAssistant">المساعد الذكي</a>
+    </nav>
+
+    <div class="nav-controls">
+        <div class="lang-switch" id="languageSwitch" role="group">
+            <button type="button" class="lang-opt" data-lang="ar" title="العربية" aria-label="العربية"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="30" height="20" fill="#16793c"/><path d="M7 7.6q1.5-2.2 3 0t3 0 3 0 3 0 3 0" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M7 13.6h16M20.5 12.2v2.8M7 13.6l-1 .8" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/></svg></button>
+            <button type="button" class="lang-opt" data-lang="en" title="English" aria-label="English"><svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="13"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7.5"/></svg></button>
+        </div>
+
+        <button class="control-btn theme-btn" id="themeBtn" aria-label="Change theme">
+            🌙
+        </button>
+    </div>
+
+    <a class="nav-cta" href="#assistant" data-i18n="navCta">
+        ابدأ المحادثة ✨
+    </a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="wrap hero-grid">
+
+<div>
+<span class="eyebrow" data-i18n="heroEyebrow">🌿 مساحتك الهادئة تبدأ هنا</span>
+
+<h1>
+<span data-i18n="heroTitle">خذ نفسًا عميقًا،</span><br>
+<em data-i18n="heroSubtitle">كل يوم فرصة للراحة.</em>
+</h1>
+
+<p data-i18n="heroDescription">
+نصائح بسيطة للصحة النفسية، وعادات نوم أفضل، ومساحة آمنة للتعبير عن مشاعرك مع مساعد ذكي يقدم إرشادات عامة.
+</p>
+
+<div class="actions">
+<a class="btn primary" href="#assistant" data-i18n="heroButton">
+تحدث مع المساعد ←
+</a>
+
+<a class="btn outline" href="#tips" data-i18n="tipsButton">
+اكتشف النصائح
+</a>
+</div>
+
+<div class="trust" data-i18n="trust">
+♡ خطوة صغيرة اليوم تصنع فرقًا غدًا
+</div>
+</div>
+
+<div class="hero-art">
+<div class="moon">☾</div>
+<div class="cloud cloud1">☁</div>
+<div class="cloud cloud2">☁</div>
+<div class="art-text" data-i18n="artText">امنح نفسك لحظة هدوء ✦</div>
+<div class="stars">✧ &nbsp; ✦ &nbsp; ✧</div>
+</div>
+
+</div>
+</section>
+
+<section class="wrap section" id="tips">
+
+<div class="section-head">
+<span class="eyebrow" data-i18n="care">اهتم بنفسك</span>
+<h2 data-i18n="pathsTitle">مسارات صغيرة لحياة أكثر توازنًا</h2>
+<p data-i18n="pathsDescription">اختر ما تحتاجه اليوم وابدأ بخطوة بسيطة.</p>
+</div>
+
+<div class="cards">
+
+<a class="feature mint" href="#mental">
+<div class="emoji">🌱</div>
+<h3 data-i18n="mentalTitle">صحتك النفسية</h3>
+<p data-i18n="mentalDescription">طرق لطيفة للتعامل مع التوتر والضغوط اليومية.</p>
+<span data-i18n="discover">اكتشف المزيد ←</span>
+</a>
+
+<a class="feature lilac" href="#sleep">
+<div class="emoji">🌙</div>
+<h3 data-i18n="sleepTitle">نوم هانئ</h3>
+<p data-i18n="sleepDescription">عادات تساعدك على الاسترخاء وتحسين جودة نومك.</p>
+<span data-i18n="discover">اكتشف المزيد ←</span>
+</a>
+
+<a class="feature peach" href="#mood">
+<div class="emoji">💛</div>
+<h3 data-i18n="moodTitle">كيف تشعر اليوم؟</h3>
+<p data-i18n="moodDescription">سجّل مزاجك وتعرّف على مشاعرك دون أحكام.</p>
+<span data-i18n="recordMood">سجّل مزاجك ←</span>
+</a>
+
+</div>
+</section>
+
+<section class="wrap section split" id="mental">
+
+<div>
+<span class="eyebrow" data-i18n="peace">🪴 راحة بالك</span>
+<h2 data-i18n="mentalHeading">صحتك النفسية تستحق الاهتمام</h2>
+<p data-i18n="mentalIntro">لا تحتاج إلى تغيير كل شيء دفعة واحدة. ابدأ بعادات صغيرة قابلة للاستمرار.</p>
+
+<ul class="tips">
+<li data-i18n="tip1">خذ استراحة قصيرة من الشاشات خلال يومك.</li>
+<li data-i18n="tip2">تحدث مع شخص تثق به عندما تشعر بالضغط.</li>
+<li data-i18n="tip3">خصص وقتًا لنشاط تستمتع به.</li>
+<li data-i18n="tip4">اطلب مساعدة مختص إذا أثرت الأعراض في حياتك اليومية.</li>
+</ul>
+</div>
+
+<div class="illustration">
+🧘🏻
+<span data-i18n="beKind">كن لطيفًا مع نفسك</span>
+</div>
+
+</section>
+
+<section class="sleep-band" id="sleep">
+<div class="wrap split">
+
+<div class="sleep-art">
+🌙
+<span data-i18n="sweetDreams">أحلام سعيدة</span>
+</div>
+
+<div>
+<span class="eyebrow" data-i18n="quietNight">ليلة أكثر هدوءًا</span>
+<h2 data-i18n="sleepHeading">روتين بسيط لنوم أفضل</h2>
+<p data-i18n="sleepIntro">النوم الجيد يبدأ بعادات متكررة ومريحة.</p>
+
+<ul class="tips">
+<li data-i18n="sleepTip1">حاول النوم والاستيقاظ في أوقات متقاربة.</li>
+<li data-i18n="sleepTip2">قلل الكافيين في ساعات المساء.</li>
+<li data-i18n="sleepTip3">اجعل غرفتك هادئة ومظلمة ومعتدلة الحرارة.</li>
+<li data-i18n="sleepTip4">خفف استخدام الشاشات قبل النوم.</li>
+</ul>
+
+<button class="btn primary" id="breatheBtn" data-i18n="breatheButton">
+جرّب تمرين التنفس
+</button>
+
+<div class="breathing" id="breathing" hidden>
+<div class="breath-circle" id="breathCircle">شهيق</div>
+<p id="breathText" data-i18n="breathInstruction">
+اتبع الدائرة: شهيق 4 ثوانٍ، زفير 6 ثوانٍ.
+</p>
+<button id="stopBreathe" class="btn outline" data-i18n="stop">
+إيقاف
+</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="wrap section" id="mood">
+
+<div class="section-head">
+<span class="eyebrow" data-i18n="moment">لحظة مع نفسك</span>
+<h2 data-i18n="moodHeading">كيف تشعر اليوم؟</h2>
+<p data-i18n="moodIntro">اختر شعورك، فكل المشاعر تستحق أن نفهمها.</p>
+</div>
+
+<div class="mood-panel">
+
+<div class="moods">
+<button data-mood="سعيد">😊<span data-i18n="happy">سعيد</span></button>
+<button data-mood="هادئ">😌<span data-i18n="calm">هادئ</span></button>
+<button data-mood="متوتر">😟<span data-i18n="stressed">متوتر</span></button>
+<button data-mood="حزين">😔<span data-i18n="sad">حزين</span></button>
+<button data-mood="متعب">😴<span data-i18n="tired">متعب</span></button>
+</div>
+
+<p id="moodResult" aria-live="polite" data-i18n="moodPlaceholder">
+اضغط على الشعور الذي يعبّر عنك.
+</p>
+
+<small data-i18n="moodNote">
+يُحفظ اختيارك على هذا الجهاز فقط، وليس تقييمًا طبيًا.
+</small>
+
+</div>
+</section>
+<!-- MOOD JOURNEY -->
+<div class="mood-journey">
+
+    <div class="journey-heading">
+        <span class="eyebrow" data-i18n="journeyLabel">
+            🌷 رحلتي مع مزاجي
+        </span>
+        <h3 data-i18n="journeyTitle">مساحة مخصصة لشعورك</h3>
+        <p data-i18n="journeyIntro">
+            لأن كل شعور يحتاج إلى عناية مختلفة.
+        </p>
+    </div>
+
+    <!-- Personalized advice -->
+    <div class="mood-advice" id="moodContent">
+        <div class="advice-icon">🌿</div>
+        <h3 data-i18n="chooseMoodTitle">اختر شعورك أولاً</h3>
+        <p data-i18n="chooseMoodText">
+            سنقترح عليك نصيحة وتمريناً يناسبان مزاجك.
+        </p>
+    </div>
+
+    <!-- Weekly report -->
+    <div class="weekly-report">
+
+        <div class="weekly-heading">
+            <div>
+                <span class="eyebrow" data-i18n="weeklyLabel">
+                    📊 متابعة أسبوعية
+                </span>
+                <h3 data-i18n="weeklyTitle">ملخص مزاجك خلال 7 أيام</h3>
+            </div>
+            <span class="week-icon">♡</span>
+        </div>
+
+        <div class="weekly-stats" id="weeklyMoodSummary"></div>
+
+        <div class="weekly-bars" id="weeklyMoodBars"></div>
+
+        <p class="weekly-most" id="weeklyMoodMost"></p>
+
+        <small data-i18n="privacyMood">
+            بياناتك محفوظة على جهازك فقط.
+        </small>
+
+    </div>
+
+</div>
+
+
+</main>
+
+<footer>
+<div class="wrap footer-inner">
+<div>
+<strong>☁️ <span data-i18n="logo">راحة</span></strong>
+<p data-i18n="footerText">لأن راحتك مهمة، خطوة بخطوة.</p>
+</div>
+<span>© <span id="year"></span> <span data-i18n="footerCopyright">راحة • معلومات توعوية عامة</span></span>
+</div>
+</footer>
+
+
+<!-- FLOATING AI ASSISTANT -->
+<div class="chat-teaser" id="chatTeaser" role="status">
+    <button class="teaser-x" id="teaserClose" type="button">×</button>
+    <span data-i18n="chatTeaser">مرحبًا 👋 كيف تشعر اليوم؟ أنا هنا لأسمعك.</span>
+</div>
+
+<button class="chat-launcher" id="chatLauncher" type="button" aria-expanded="false" aria-controls="chatPanel">
+    <span class="launcher-icon">✦</span>
+    <span class="launcher-x">×</span>
+    <span class="launcher-dot" id="launcherDot"></span>
+</button>
+
+<section class="chat-panel" id="chatPanel" role="dialog" inert>
+
+    <div class="chat-top">
+        <div class="avatar">✦</div>
+        <div class="chat-title">
+            <strong data-i18n="assistantName">مساعد راحة الذكي</strong>
+            <small><span class="online-dot"></span><span data-i18n="chatOnline">متاح الآن، اسألني أي شيء</span></small>
+        </div>
+        <button class="chat-close" id="chatCloseBtn" type="button">×</button>
+    </div>
+
+    <div id="messages" class="messages" role="log" aria-live="polite">
+        <div class="bubble bot" data-i18n="welcomeMessage">
+            أهلًا بك في راحة 🌿 أنا هنا لأشاركك نصائح عامة عن الصحة النفسية والنوم. كيف أقدر أساعدك اليوم؟
+        </div>
+    </div>
+
+    <div class="suggestions">
+        <button type="button" data-prompt-ar="كيف أقدر أخفف التوتر؟" data-prompt-en="How can I reduce stress?" data-i18n="prompt1">تخفيف التوتر 🌱</button>
+        <button type="button" data-prompt-ar="أعطني نصائح لنوم أفضل" data-prompt-en="Give me tips for better sleep" data-i18n="prompt2">نوم أفضل 🌙</button>
+        <button type="button" data-prompt-ar="علمني تمرين استرخاء بسيط" data-prompt-en="Teach me a simple relaxation exercise" data-i18n="prompt3">تمرين استرخاء 🧘</button>
+    </div>
+
+    <form id="chatForm" class="chat-form">
+        <input id="chatInput" maxlength="2000" required placeholder="اكتب سؤالك هنا..." autocomplete="off" aria-label="رسالتك" data-i18n-placeholder="inputPlaceholder">
+        <button id="sendBtn" class="send-btn" type="submit">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+    </form>
+
+    <p class="disclaimer" data-i18n="disclaimer">
+        تنبيه: المعلومات هنا للتوعية العامة فقط وليست تشخيصًا أو علاجًا. في حالات الخطر الفوري، تواصل مع خدمات الطوارئ المحلية.
+    </p>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
