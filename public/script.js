@@ -1,3 +1,4 @@
+
 // ==========================================
 // RAHA - MAIN JAVASCRIPT
 // ==========================================
@@ -18,6 +19,7 @@ ar: {
 
     navHome: "الرئيسية",
     navMental: "الصحة النفسية",
+    navAwareness: "التوعية",
     navSleep: "النوم",
     navMood: "مزاجي",
     navAssistant: "المساعد الذكي",
@@ -54,6 +56,29 @@ ar: {
     tip4: "اطلب مساعدة مختص إذا أثرت الأعراض في حياتك اليومية.",
     beKind: "كن لطيفًا مع نفسك",
 
+    // AWARENESS SECTION
+    awEyebrow: "💚 تعرّف أكثر",
+    awTitle: "ما هي الصحة النفسية؟ ولماذا نتحدث عنها؟",
+    awIntro: "الصحة النفسية ليست غياب المرض فقط، بل هي حالة توازن تساعدك على مواجهة ضغوط الحياة، والتعلّم والعمل، والمشاركة في مجتمعك.",
+    awMonth: "أكتوبر",
+    aw3Chip: "اليوم العالمي للصحة النفسية",
+    aw3Title: "يوم واحد، ورسالة تمتد لكل أيام السنة",
+    aw3Text: "في 10 أكتوبر من كل عام يلتقي العالم حول فكرة واحدة: أن الصحة النفسية حق للجميع. بدأه الاتحاد العالمي للصحة النفسية عام 1992، وتدعمه منظمة الصحة العالمية، لنشر الوعي وتقليل الوصمة وتشجيع الدعم. ولكل عام شعار مختلف.",
+    aw1Title: "الصحة النفسية للجميع",
+    aw1Text: "كما نهتم بصحة أجسامنا، نحتاج أن نهتم بصحتنا النفسية. وكل إنسان يمر بأيام صعبة، وهذا لا يعني ضعفًا.",
+    aw2Title: "لماذا هذا الاهتمام؟",
+    aw2Text: "الخوف من نظرة الناس يمنع كثيرين من طلب المساعدة. والحديث بصراحة عن الصحة النفسية يكسر الصمت ويشجّع على الدعم المبكر.",
+    awStatPre: "أكثر من",
+    awStatNum: "1 مليار",
+    awStatText: "إنسان حول العالم يعيش مع حالة صحة نفسية. لست وحدك.",
+    awStatSrc: "المصدر: منظمة الصحة العالمية، 2025",
+    awSourcesTitle: "مصادر موثوقة للمزيد",
+    awSrc1Name: "منظمة الصحة العالمية (WHO)",
+    awSrc1Desc: "حقائق وإرشادات وتقارير عن الصحة النفسية حول العالم.",
+    awSrc2Name: "الاتحاد العالمي للصحة النفسية (WFMH)",
+    awSrc2Desc: "الجهة التي أسّست اليوم العالمي للصحة النفسية.",
+    awVisit: "زيارة الموقع ↗",
+
     sweetDreams: "أحلام سعيدة",
     quietNight: "ليلة أكثر هدوءًا",
     sleepHeading: "روتين بسيط لنوم أفضل",
@@ -75,12 +100,7 @@ ar: {
     sad: "حزين",
     tired: "متعب",
     moodPlaceholder: "اضغط على الشعور الذي يعبّر عنك.",
-    moodNote: "يُحفظ اختيارك على هذا الجهاز فقط، وليس تقييمًا طبيًا. يمكنك تغيير اختيارك خلال اليوم.",
-    clearMood: "مسح سجل مزاجي",
-    clearMoodConfirm: "هل تريد مسح كل سجل مزاجك من هذا الجهاز؟",
-    talkAboutIt: "تحدث مع راحة عن شعورك ←",
-    callEmergency: "📞 الطوارئ 911",
-    callHealth: "📞 وزارة الصحة 937",
+    moodNote: "يُحفظ اختيارك على هذا الجهاز فقط، وليس تقييمًا طبيًا.",
 
     moodHappy: "جميل! استمتع بهذه اللحظة وشارك طاقتك الإيجابية 🌼",
     moodCalm: "الهدوء هدية. خذ وقتك واستمتع بها 🌿",
@@ -109,6 +129,7 @@ ar: {
     chatOpen: "افتح المساعد الذكي",
     chatClose: "إغلاق",
     chatSend: "إرسال",
+
     journeyLabel: "🌷 رحلتي مع مزاجي",
     journeyTitle: "مساحة مخصصة لشعورك",
     journeyIntro: "لأن كل شعور يحتاج إلى عناية مختلفة.",
@@ -117,6 +138,7 @@ ar: {
     weeklyLabel: "📊 متابعة أسبوعية",
     weeklyTitle: "ملخص مزاجك خلال 7 أيام",
     privacyMood: "بياناتك محفوظة على جهازك فقط.",
+
     langLabel: "اللغة",
     themeLabel: "تغيير المظهر",
     thinking: "جاري التفكير...",
@@ -135,6 +157,7 @@ en: {
 
     navHome: "Home",
     navMental: "Mental Health",
+    navAwareness: "Awareness",
     navSleep: "Sleep",
     navMood: "My Mood",
     navAssistant: "AI Assistant",
@@ -171,6 +194,29 @@ en: {
     tip4: "Seek professional help if symptoms affect your daily life.",
     beKind: "Be Kind to Yourself",
 
+    // AWARENESS SECTION
+    awEyebrow: "💚 Learn more",
+    awTitle: "What is mental health, and why do we talk about it?",
+    awIntro: "Mental health is more than the absence of illness. It is a state of balance that helps you cope with life's pressures, learn and work, and take part in your community.",
+    awMonth: "October",
+    aw3Chip: "World Mental Health Day",
+    aw3Title: "One day, a message for every day of the year",
+    aw3Text: "Every 10 October the world comes together around one idea: mental health is a right for everyone. It was started in 1992 by the World Federation for Mental Health and is supported by the World Health Organization, to raise awareness, reduce stigma and encourage support. Each year has a different theme.",
+    aw1Title: "Mental health is for everyone",
+    aw1Text: "Just as we care for our bodies, we need to care for our minds. Everyone has hard days, and that is not a weakness.",
+    aw2Title: "Why does it matter?",
+    aw2Text: "Fear of being judged stops many people from asking for help. Talking openly about mental health breaks the silence and encourages early support.",
+    awStatPre: "More than",
+    awStatNum: "1 billion",
+    awStatText: "people worldwide live with a mental health condition. You are not alone.",
+    awStatSrc: "Source: World Health Organization, 2025",
+    awSourcesTitle: "Trusted sources to learn more",
+    awSrc1Name: "World Health Organization (WHO)",
+    awSrc1Desc: "Facts, guidance and reports on mental health worldwide.",
+    awSrc2Name: "World Federation for Mental Health (WFMH)",
+    awSrc2Desc: "The organization that founded World Mental Health Day.",
+    awVisit: "Visit website ↗",
+
     sweetDreams: "Sweet Dreams",
     quietNight: "A More Peaceful Night",
     sleepHeading: "A Simple Routine for Better Sleep",
@@ -192,12 +238,7 @@ en: {
     sad: "Sad",
     tired: "Tired",
     moodPlaceholder: "Select the feeling that describes you.",
-    moodNote: "Your choice is saved only on this device. This is not a medical assessment. You can change your choice during the day.",
-    clearMood: "Clear my mood history",
-    clearMoodConfirm: "Clear your entire mood history from this device?",
-    talkAboutIt: "Talk to Raha about how you feel →",
-    callEmergency: "📞 Emergency 911",
-    callHealth: "📞 Ministry of Health 937",
+    moodNote: "Your choice is saved only on this device. This is not a medical assessment.",
 
     moodHappy: "Wonderful! Enjoy this moment and share your positive energy 🌼",
     moodCalm: "Calmness is a gift. Take your time and enjoy it 🌿",
@@ -226,6 +267,7 @@ en: {
     chatOpen: "Open the AI assistant",
     chatClose: "Close",
     chatSend: "Send",
+
     journeyLabel: "🌷 My Mood Journey",
     journeyTitle: "A space for your feelings",
     journeyIntro: "Because every feeling needs different care.",
@@ -234,6 +276,7 @@ en: {
     weeklyLabel: "📊 Weekly Tracking",
     weeklyTitle: "Your mood summary for the last 7 days",
     privacyMood: "Your data is saved on your device only.",
+
     langLabel: "Language",
     themeLabel: "Change theme",
     thinking: "Thinking...",
@@ -320,7 +363,6 @@ function applyLanguage() {
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-pressed', String(active));
     });
-
 
     const themeBtn = $('#themeBtn');
     if (themeBtn) {
@@ -518,6 +560,7 @@ try {
     const savedHistory = JSON.parse(
         localStorage.getItem("raha-mood-history") || "[]"
     );
+
     if (Array.isArray(savedHistory)) {
         moodHistory = savedHistory.filter(item =>
             item &&
@@ -544,15 +587,10 @@ document.querySelectorAll("[data-mood]").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll("[data-mood]").forEach(b => {
             b.classList.remove("selected");
-            b.setAttribute("aria-pressed", "false");
         });
 
         btn.classList.add("selected");
-        btn.setAttribute("aria-pressed", "true");
         selectedMood = btn.dataset.mood;
-
-        // One entry per day: choosing again today replaces the earlier choice
-        moodHistory = moodHistory.filter(entry => entry.date !== getLocalDate());
 
         moodHistory.push({
             mood: selectedMood,
@@ -583,6 +621,7 @@ function renderMoodJourney() {
     if (!content) return;
 
     const moodContentElem = $('#moodContent');
+
     if (moodContentElem) {
         moodContentElem.innerHTML = `
             <div class="advice-icon">${content.icon}</div>
@@ -591,10 +630,8 @@ function renderMoodJourney() {
             <div class="advice-exercise">
                 🧘 ${content.exercise}
             </div>
-            <button type="button" class="btn outline advice-chat" data-action="open-chat">
-                ${t('talkAboutIt')}
-            </button>
         `;
+
         moodContentElem.dir = currentLanguage === "ar" ? "rtl" : "ltr";
     }
 }
@@ -608,6 +645,7 @@ function renderWeeklyMood() {
 
     const weeklyEntries = moodHistory.filter(entry => {
         const entryDate = new Date(entry.date + "T00:00:00");
+
         return (
             entryDate >= lastSevenDays &&
             entryDate <= today
@@ -634,6 +672,7 @@ function renderWeeklyMood() {
     const isArabic = currentLanguage === "ar";
 
     const weeklySummary = $('#weeklyMoodSummary');
+
     if (weeklySummary) {
         weeklySummary.innerHTML = `
             <div class="week-stat">
@@ -648,10 +687,12 @@ function renderWeeklyMood() {
     }
 
     const weeklyBars = $('#weeklyMoodBars');
+
     if (weeklyBars) {
         weeklyBars.innerHTML = Object.entries(counts)
             .map(([mood, count]) => {
                 const percentage = total ? (count / total) * 100 : 0;
+
                 return `
                     <div class="week-bar-row">
                         <span>
@@ -668,6 +709,7 @@ function renderWeeklyMood() {
     }
 
     const weeklyMost = $('#weeklyMoodMost');
+
     if (weeklyMost) {
         if (total === 0) {
             weeklyMost.textContent = isArabic
@@ -675,6 +717,7 @@ function renderWeeklyMood() {
                 : "Start tracking your mood to see your weekly summary 🌷";
         } else {
             const tiedMoods = Object.entries(counts).filter(([, count]) => count === mostMood[1]);
+
             if (tiedMoods.length > 1) {
                 weeklyMost.textContent = isArabic
                     ? "لديك أكثر من شعور متكرر هذا الأسبوع. جميع مشاعرك مهمة 💚"
@@ -688,51 +731,18 @@ function renderWeeklyMood() {
     }
 }
 
-const moodContentDefault = $('#moodContent') ? $('#moodContent').innerHTML : '';
-
-const clearMoodBtn = $('#clearMood');
-if (clearMoodBtn) {
-    clearMoodBtn.addEventListener('click', () => {
-        if (!window.confirm(t('clearMoodConfirm'))) return;
-
-        moodHistory = [];
-        selectedMood = null;
-        try { localStorage.removeItem('raha-mood-history'); } catch (error) { /* ignore */ }
-
-        document.querySelectorAll('[data-mood]').forEach(b => {
-            b.classList.remove('selected');
-            b.setAttribute('aria-pressed', 'false');
-        });
-
-        const moodContentElem = $('#moodContent');
-        if (moodContentElem) moodContentElem.innerHTML = moodContentDefault;
-
-        const moodResult = $('#moodResult');
-        if (moodResult) moodResult.textContent = t('moodPlaceholder');
-
-        applyLanguage();
-    });
-}
-
-document.addEventListener('click', e => {
-    const trigger = e.target.closest('[data-action="open-chat"]');
-    if (trigger && typeof setChat === 'function') setChat(true);
-});
-
-document.querySelectorAll('[data-mood]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-
 const latestMood = [...moodHistory]
     .sort((a, b) => b.timestamp - a.timestamp)[0];
 
 if (latestMood) {
     selectedMood = latestMood.mood;
+
     const moodBtn = document.querySelector(`[data-mood="${selectedMood}"]`);
-    if (moodBtn) {
-        moodBtn.classList.add("selected");
-        moodBtn.setAttribute("aria-pressed", "true");
-    }
+
+    if (moodBtn) moodBtn.classList.add("selected");
 
     const moodResult = $('#moodResult');
+
     if (moodResult && moodMessageKeys[selectedMood]) {
         moodResult.textContent = t(moodMessageKeys[selectedMood]);
     }
@@ -752,19 +762,23 @@ let breathingActive = false;
 function updateBreathingText() {
     const inhale = breathTime % 10 < 4;
     const breathCircle = $('#breathCircle');
+
     if (breathCircle) {
         breathCircle.textContent = inhale ? t('inhale') : t('exhale');
     }
 }
 
 const breatheBtn = $('#breatheBtn');
+
 if (breatheBtn) {
     breatheBtn.addEventListener('click', () => {
         const breathingElem = $('#breathing');
+
         if (breathingElem) breathingElem.hidden = false;
 
         breathingActive = true;
         breathTime = 0;
+
         clearInterval(breathTimer);
         updateBreathingText();
 
@@ -776,11 +790,14 @@ if (breatheBtn) {
 }
 
 const stopBreathe = $('#stopBreathe');
+
 if (stopBreathe) {
     stopBreathe.addEventListener('click', () => {
         clearInterval(breathTimer);
         breathingActive = false;
+
         const breathingElem = $('#breathing');
+
         if (breathingElem) breathingElem.hidden = true;
     });
 }
@@ -794,6 +811,7 @@ let busy = false;
 
 function bubble(text, who, language = getCurrentLanguage()) {
     const messagesContainer = $('#messages');
+
     if (!messagesContainer) return null;
 
     const el = document.createElement('div');
@@ -811,6 +829,7 @@ async function send(message) {
     if (busy || !message.trim()) return;
 
     busy = true;
+
     const language = getCurrentLanguage();
     const sendBtn = $('#sendBtn');
     const chatInput = $('#chatInput');
@@ -834,7 +853,10 @@ async function send(message) {
     if (loading) {
         loading.textContent = '';
         loading.classList.add('typing');
-        for (let i = 0; i < 3; i++) loading.appendChild(document.createElement('span'));
+
+        for (let i = 0; i < 3; i++) {
+            loading.appendChild(document.createElement('span'));
+        }
     }
 
     try {
@@ -862,25 +884,9 @@ async function send(message) {
         }
 
         if (loading) {
-            const replyLang = data.language === 'en' ? 'en' : (data.language === 'ar' ? 'ar' : language);
             loading.classList.remove('typing');
             loading.textContent = data.reply;
-            loading.dir = replyLang === 'ar' ? 'rtl' : 'ltr';
-
-            if (data.crisis) {
-                loading.classList.add('crisis');
-                const actions = document.createElement('div');
-                actions.className = 'crisis-actions';
-
-                [['tel:911', 'callEmergency'], ['tel:937', 'callHealth']].forEach(([href, key]) => {
-                    const link = document.createElement('a');
-                    link.href = href;
-                    link.textContent = translations[replyLang][key];
-                    actions.appendChild(link);
-                });
-
-                loading.appendChild(actions);
-            }
+            loading.dir = language === 'ar' ? 'rtl' : 'ltr';
         }
 
         history.push({
@@ -893,13 +899,17 @@ async function send(message) {
             loading.classList.remove('typing');
             loading.textContent = error.message;
         }
+
         history.pop();
+
     } finally {
         busy = false;
+
         if (sendBtn) sendBtn.disabled = false;
         if (chatInput) chatInput.focus();
 
         const messagesContainer = $('#messages');
+
         if (messagesContainer) {
             messagesContainer.scrollTop = messagesContainer.scrollHeight;
         }
@@ -911,10 +921,13 @@ async function send(message) {
 // ==========================================
 
 const chatForm = $('#chatForm');
+
 if (chatForm) {
     chatForm.addEventListener('submit', e => {
         e.preventDefault();
+
         const chatInput = $('#chatInput');
+
         if (chatInput) {
             send(chatInput.value);
         }
@@ -943,14 +956,17 @@ const chatLauncher = $('#chatLauncher');
 const chatPanel = $('#chatPanel');
 const chatTeaser = $('#chatTeaser');
 const launcherDot = $('#launcherDot');
+
 let chatOpen = false;
 let teaserTimer;
 
 function updateWidgetLabels() {
     const set = (sel, key) => {
         const el = $(sel);
+
         if (el) el.setAttribute('aria-label', t(key));
     };
+
     set('#chatLauncher', chatOpen ? 'chatClose' : 'chatOpen');
     set('#chatPanel', 'assistantName');
     set('#chatCloseBtn', 'chatClose');
@@ -962,6 +978,7 @@ function updateWidgetLabels() {
 
 function hideTeaser() {
     clearTimeout(teaserTimer);
+
     if (chatTeaser) chatTeaser.classList.remove('show');
 }
 
@@ -973,24 +990,33 @@ function setChat(open) {
     }
 
     chatOpen = open;
+
     chatPanel.classList.toggle('open', open);
     chatPanel.inert = !open;
+
     chatLauncher.classList.toggle('open', open);
     chatLauncher.setAttribute('aria-expanded', String(open));
+
     document.body.classList.toggle('chat-open', open);
+
     updateWidgetLabels();
     hideTeaser();
 
     if (open) {
         sessionStorage.setItem('raha-chat-seen', '1');
+
         if (launcherDot) launcherDot.classList.add('gone');
 
         const box = $('#messages');
+
         if (box) box.scrollTop = box.scrollHeight;
 
         setTimeout(() => {
             const input = $('#chatInput');
-            if (input && chatOpen) input.focus({ preventScroll: true });
+
+            if (input && chatOpen) {
+                input.focus({ preventScroll: true });
+            }
         }, 380);
     }
 }
@@ -999,10 +1025,15 @@ if (chatLauncher && chatPanel) {
     chatLauncher.addEventListener('click', () => setChat(!chatOpen));
 
     const closeBtn = $('#chatCloseBtn');
-    if (closeBtn) closeBtn.addEventListener('click', () => setChat(false));
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => setChat(false));
+    }
 
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && chatOpen) setChat(false);
+        if (e.key === 'Escape' && chatOpen) {
+            setChat(false);
+        }
     });
 
     // Every "Start chat" link on the page opens the widget
@@ -1017,19 +1048,23 @@ if (chatLauncher && chatPanel) {
     if (!sessionStorage.getItem('raha-chat-seen') && chatTeaser) {
         setTimeout(() => {
             if (chatOpen) return;
+
             chatTeaser.classList.add('show');
             teaserTimer = setTimeout(hideTeaser, 12000);
+
         }, 2500);
 
         chatTeaser.addEventListener('click', () => setChat(true));
 
         const teaserClose = $('#teaserClose');
+
         if (teaserClose) {
             teaserClose.addEventListener('click', e => {
                 e.stopPropagation();
                 hideTeaser();
             });
         }
+
     } else if (launcherDot) {
         launcherDot.classList.add('gone');
     }
@@ -1037,8 +1072,13 @@ if (chatLauncher && chatPanel) {
     // Small wiggle every few seconds to catch the eye
     setInterval(() => {
         if (chatOpen) return;
+
         chatLauncher.classList.add('wiggle');
-        setTimeout(() => chatLauncher.classList.remove('wiggle'), 1000);
+
+        setTimeout(() => {
+            chatLauncher.classList.remove('wiggle');
+        }, 1000);
+
     }, 9000);
 }
 
