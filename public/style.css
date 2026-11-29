@@ -1347,3 +1347,62 @@ footer {
     filter: none;
     border-color: var(--green);
 }
+
+
+/* CRISIS CARD IN CHAT */
+
+.bubble.crisis {
+    background: #fff4f2;
+    border: 1.5px solid #e9a79b;
+    color: #4a2620;
+}
+
+body.dark-mode .bubble.crisis {
+    background: #3a2420;
+    border-color: #b8695c;
+    color: #f6dcd6;
+}
+
+.crisis-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.crisis-actions a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #c8503c;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.crisis-actions a:hover,
+.crisis-actions a:focus-visible {
+    background: #a63e2c;
+}
+
+/* MOOD EXTRAS */
+
+.link-btn {
+    display: block;
+    margin: 10px auto 0;
+    padding: 4px 8px;
+    background: none;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    font-size: 13px;
+    opacity: .7;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.link-btn:hover,
+.link-btn:focus-visible { opacity: 1; }
+
+.advice-chat { margin-top: 14px; }

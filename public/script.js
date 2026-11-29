@@ -75,7 +75,12 @@ ar: {
     sad: "حزين",
     tired: "متعب",
     moodPlaceholder: "اضغط على الشعور الذي يعبّر عنك.",
-    moodNote: "يُحفظ اختيارك على هذا الجهاز فقط، وليس تقييمًا طبيًا.",
+    moodNote: "يُحفظ اختيارك على هذا الجهاز فقط، وليس تقييمًا طبيًا. يمكنك تغيير اختيارك خلال اليوم.",
+    clearMood: "مسح سجل مزاجي",
+    clearMoodConfirm: "هل تريد مسح كل سجل مزاجك من هذا الجهاز؟",
+    talkAboutIt: "تحدث مع راحة عن شعورك ←",
+    callEmergency: "📞 الطوارئ 911",
+    callHealth: "📞 وزارة الصحة 937",
 
     moodHappy: "جميل! استمتع بهذه اللحظة وشارك طاقتك الإيجابية 🌼",
     moodCalm: "الهدوء هدية. خذ وقتك واستمتع بها 🌿",
@@ -187,7 +192,12 @@ en: {
     sad: "Sad",
     tired: "Tired",
     moodPlaceholder: "Select the feeling that describes you.",
-    moodNote: "Your choice is saved only on this device. This is not a medical assessment.",
+    moodNote: "Your choice is saved only on this device. This is not a medical assessment. You can change your choice during the day.",
+    clearMood: "Clear my mood history",
+    clearMoodConfirm: "Clear your entire mood history from this device?",
+    talkAboutIt: "Talk to Raha about how you feel →",
+    callEmergency: "📞 Emergency 911",
+    callHealth: "📞 Ministry of Health 937",
 
     moodHappy: "Wonderful! Enjoy this moment and share your positive energy 🌼",
     moodCalm: "Calmness is a gift. Take your time and enjoy it 🌿",
@@ -534,10 +544,15 @@ document.querySelectorAll("[data-mood]").forEach(btn => {
     btn.addEventListener("click", () => {
         document.querySelectorAll("[data-mood]").forEach(b => {
             b.classList.remove("selected");
+            b.setAttribute("aria-pressed", "false");
         });
 
         btn.classList.add("selected");
+        btn.setAttribute("aria-pressed", "true");
         selectedMood = btn.dataset.mood;
+
+        // One entry per day: choosing again today replaces the earlier choice
+        moodHistory = moodHistory.filter(entry => entry.date !== getLocalDate());
 
         moodHistory.push({
             mood: selectedMood,
@@ -576,6 +591,9 @@ function renderMoodJourney() {
             <div class="advice-exercise">
                 🧘 ${content.exercise}
             </div>
+            <button type="button" class="btn outline advice-chat" data-action="open-chat">
+                ${t('talkAboutIt')}
+            </button>
         `;
         moodContentElem.dir = currentLanguage === "ar" ? "rtl" : "ltr";
     }
@@ -670,13 +688,49 @@ function renderWeeklyMood() {
     }
 }
 
+const moodContentDefault = $('#moodContent') ? $('#moodContent').innerHTML : '';
+
+const clearMoodBtn = $('#clearMood');
+if (clearMoodBtn) {
+    clearMoodBtn.addEventListener('click', () => {
+        if (!window.confirm(t('clearMoodConfirm'))) return;
+
+        moodHistory = [];
+        selectedMood = null;
+        try { localStorage.removeItem('raha-mood-history'); } catch (error) { /* ignore */ }
+
+        document.querySelectorAll('[data-mood]').forEach(b => {
+            b.classList.remove('selected');
+            b.setAttribute('aria-pressed', 'false');
+        });
+
+        const moodContentElem = $('#moodContent');
+        if (moodContentElem) moodContentElem.innerHTML = moodContentDefault;
+
+        const moodResult = $('#moodResult');
+        if (moodResult) moodResult.textContent = t('moodPlaceholder');
+
+        applyLanguage();
+    });
+}
+
+document.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-action="open-chat"]');
+    if (trigger && typeof setChat === 'function') setChat(true);
+});
+
+document.querySelectorAll('[data-mood]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+
 const latestMood = [...moodHistory]
     .sort((a, b) => b.timestamp - a.timestamp)[0];
 
 if (latestMood) {
     selectedMood = latestMood.mood;
     const moodBtn = document.querySelector(`[data-mood="${selectedMood}"]`);
-    if (moodBtn) moodBtn.classList.add("selected");
+    if (moodBtn) {
+        moodBtn.classList.add("selected");
+        moodBtn.setAttribute("aria-pressed", "true");
+    }
 
     const moodResult = $('#moodResult');
     if (moodResult && moodMessageKeys[selectedMood]) {
@@ -808,9 +862,25 @@ async function send(message) {
         }
 
         if (loading) {
+            const replyLang = data.language === 'en' ? 'en' : (data.language === 'ar' ? 'ar' : language);
             loading.classList.remove('typing');
             loading.textContent = data.reply;
-            loading.dir = language === 'ar' ? 'rtl' : 'ltr';
+            loading.dir = replyLang === 'ar' ? 'rtl' : 'ltr';
+
+            if (data.crisis) {
+                loading.classList.add('crisis');
+                const actions = document.createElement('div');
+                actions.className = 'crisis-actions';
+
+                [['tel:911', 'callEmergency'], ['tel:937', 'callHealth']].forEach(([href, key]) => {
+                    const link = document.createElement('a');
+                    link.href = href;
+                    link.textContent = translations[replyLang][key];
+                    actions.appendChild(link);
+                });
+
+                loading.appendChild(actions);
+            }
         }
 
         history.push({
